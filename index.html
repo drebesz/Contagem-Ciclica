@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Contagem Cíclica</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Sistema de Contagem Cíclica</h1>
+            <p>Facilite sua contagem de estoque com comparação automática de planilhas</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Passo 1: Planilha Anterior -->
+            <div class="step">
+                <h3>📊 Passo 1: Planilha Anterior</h3>
+                <div id="previousFileSection">
+                    <!-- Estado: Sem planilha salva -->
+                    <div id="noPreviousFile" class="info-panel">
+                        <p><strong>Primeira execução:</strong> Carregue uma planilha para usar como base de comparação (opcional)</p>
+                        <div class="file-input-container">
+                            <input type="file" id="previousFile" class="file-input" accept=".xlsx,.xls,.csv">
+                            <label for="previousFile" class="file-label">📂 Carregar Planilha Anterior</label>
+                        </div>
+                    </div>
+
+                    <!-- Estado: Com planilha salva -->
+                    <div id="hasPreviousFile" class="saved-file-info" style="display: none;">
+                        <div class="saved-file-card">
+                            <div class="file-icon">💾</div>
+                            <div class="file-details">
+                                <strong id="savedFileName">Planilha salva automaticamente</strong>
+                                <span id="savedFileInfo">Data: -- | Produtos: --</span>
+                            </div>
+                            <div class="file-actions">
+                                <button id="changePreviousBtn" class="btn-secondary">🔄 Alterar</button>
+                                <button id="clearPreviousBtn" class="btn-danger">❌ Limpar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload alternativo (quando clica em alterar) -->
+                    <div id="changePreviousSection" style="display: none;">
+                        <div class="file-input-container">
+                            <input type="file" id="changePreviousFile" class="file-input" accept=".xlsx,.xls,.csv">
+                            <label for="changePreviousFile" class="file-label">📂 Escolher Nova Planilha Anterior</label>
+                        </div>
+                        <button id="cancelChangeBtn" class="btn-secondary mt-10">↩️ Cancelar</button>
+                    </div>
+                </div>
+                <div id="previousFileStatus" class="file-status"></div>
+            </div>
+
+            <!-- Passo 2: Planilha Atual -->
+            <div class="step">
+                <h3>📈 Passo 2: Planilha Atual</h3>
+                <p>Carregue a planilha mais recente extraída do seu sistema</p>
+                <div class="file-input-container">
+                    <input type="file" id="currentFile" class="file-input" accept=".xlsx,.xls,.csv" required>
+                    <label for="currentFile" class="file-label">📂 Escolher Planilha Atual</label>
+                </div>
+                <div id="currentFileStatus" class="file-status"></div>
+            </div>
+
+            <!-- Passo 3: Processar -->
+            <div class="step">
+                <h3>⚙️ Passo 3: Gerar Planilha de Contagem</h3>
+                <p>Processe as planilhas e gere o arquivo otimizado para contagem cíclica</p>
+                <button id="processBtn" class="btn-primary" disabled>
+                    <span class="btn-text">🚀 Processar e Gerar Planilha</span>
+                </button>
+                
+                <!-- Loading -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processando planilhas e comparando dados...</p>
+                </div>
+
+                <!-- Resultados -->
+                <div class="comparison-results" id="results">
+                    <h4>📋 Resultados do Processamento</h4>
+                    <div class="stats" id="stats"></div>
+                    <div class="info-panel">
+                        <p><strong>📁 Arquivo gerado:</strong> <span id="generatedFileName">contagem_ciclica_[data].xlsx</span></p>
+                        <p><strong>📊 Conteúdo:</strong> SKU, Produto, Local, Saldo Sistema, Quantidade Contada, Observações</p>
+                        <p><strong>⚡ Otimização:</strong> Contém APENAS produtos com movimentação (novos, alterados ou removidos)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debug Info (Opcional - para desenvolvimento) -->
+            <div class="step debug-section" id="debugSection" style="display: none;">
+                <h3>🔍 Informações de Debug</h3>
+                <div class="debug-info" id="debugInfo"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Sistema desenvolvido para otimização de contagem cíclica de estoque</p>
+            <button id="toggleDebug" class="debug-toggle">🔧 Debug</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
